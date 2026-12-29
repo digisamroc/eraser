@@ -602,12 +602,31 @@ func (s *Server) handleSettingsInbox(w http.ResponseWriter, r *http.Request) {
 		s.config = &config.Config{}
 	}
 
-	s.config.Inbox = config.InboxConfig{
-		Enabled:  true,
-		Provider: "gmail",
-		Email:    email,
-		Password: password,
+	inboxCfg := config.InboxConfig{
+		Enabled:       true,
+		Provider:      "gmail",
+		Server:        s.config.Inbox.Server,
+		Port:          s.config.Inbox.Port,
+		Email:         email,
+		Password:      password,
+		Folder:        s.config.Inbox.Folder,
+		ArchiveFolder: s.config.Inbox.ArchiveFolder,
 	}
+	if inboxCfg.Provider == "gmail" {
+		if inboxCfg.Server == "" {
+			inboxCfg.Server = "imap.gmail.com"
+		}
+		if inboxCfg.Port == 0 {
+			inboxCfg.Port = 993
+		}
+	}
+	if inboxCfg.Folder == "" {
+		inboxCfg.Folder = "INBOX"
+	}
+	if inboxCfg.ArchiveFolder == "" {
+		inboxCfg.ArchiveFolder = "Eraser"
+	}
+	s.config.Inbox = inboxCfg
 
 	// Save config
 	if err := config.Save(s.configPath, s.config); err != nil {

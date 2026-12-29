@@ -130,9 +130,13 @@ func Load(path string) (*Config, error) {
 	if cfg.Inbox.ArchiveFolder == "" {
 		cfg.Inbox.ArchiveFolder = "Eraser"
 	}
-	if cfg.Inbox.Provider == "gmail" && cfg.Inbox.Server == "" {
-		cfg.Inbox.Server = "imap.gmail.com"
-		cfg.Inbox.Port = 993
+	if cfg.Inbox.Provider == "gmail" {
+		if cfg.Inbox.Server == "" {
+			cfg.Inbox.Server = "imap.gmail.com"
+		}
+		if cfg.Inbox.Port == 0 {
+			cfg.Inbox.Port = 993
+		}
 	}
 	if cfg.Inbox.Provider == "outlook" && cfg.Inbox.Server == "" {
 		cfg.Inbox.Server = "outlook.office365.com"

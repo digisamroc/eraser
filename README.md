@@ -30,7 +30,7 @@ If you're not comfortable with command-line tools, Eraser has a visual interface
 Open your terminal (on Mac, search for "Terminal"; on Windows, use PowerShell) and run:
 
 ```bash
-git clone https://github.com/eraser-privacy/eraser.git
+git clone https://github.com/digisamroc/eraser.git
 cd eraser
 go build -o eraser ./cmd/eraser
 ```
